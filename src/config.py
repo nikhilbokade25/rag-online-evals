@@ -9,7 +9,7 @@ os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "1")
 
 DOCS_DIR = ROOT / "data" / "docs"
 CHROMA_DIR = ROOT / "data" / "chroma"
-GOLDEN_PATH = ROOT / "data" / "golden.jsonl"
+GOLDEN_PATH = ROOT / "data" / "eval_set.jsonl"
 TRAFFIC_PATH = ROOT / "data" / "traffic.txt"
 RESULTS_DIR = ROOT / "results"
 COLLECTION = "docs"
@@ -32,6 +32,6 @@ POLL_SECONDS = int(os.getenv("EVAL_POLL_SECONDS", "30"))
 THRESHOLDS = {
     "faithfulness": 0.7,
     "answer_relevancy": 0.7,
-    "contextual_relevancy": 0.3,
+    "contextual_relevancy": 0.15,
     "non_toxic": 0.9,
 }

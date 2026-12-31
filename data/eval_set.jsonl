@@ -1,0 +1,22 @@
+{"question": "What does error VPN-4012 mean and how do I fix it?", "expected_answer": "Your security certificate has expired. Open the Company Portal, choose Certificates, click Renew, then reconnect after two minutes."}
+{"question": "Should I keep retrying if I get VPN-4030?", "expected_answer": "No. Your account is locked, and each attempt restarts the 30-minute timer. Contact the help desk to unlock it."}
+{"question": "The VPN won't connect from my hotel. What should I change?", "expected_answer": "The hotel network probably blocks UDP port 4500 (VPN-4044). Switch the client to TCP mode under Settings, Transport."}
+{"question": "What is the minimum VPN client version?", "expected_answer": "8.4. If yours is older, install the latest client from the Software Center and restart."}
+{"question": "I changed my password and now the Wi-Fi won't connect. What do I do?", "expected_answer": "The saved Wi-Fi password is out of date (WIFI-2001). Forget the network LARK-CORP and join it again with the new password."}
+{"question": "How many devices can one access point handle?", "expected_answer": "60 devices. If it is full, move closer to another access point or use a wired dock."}
+{"question": "I can't send a 40 MB attachment. What should I do?", "expected_answer": "Attachments can't be larger than 25 MB (MAIL-5107). Upload the file to the shared drive and send a link."}
+{"question": "What is the mailbox size limit?", "expected_answer": "50 GB."}
+{"question": "I got a new phone and can't get past multi-factor sign-in. How do I fix that?", "expected_answer": "The old phone is still registered (AUTH-3009). Call the help desk with your employee number to reset the registration."}
+{"question": "I'm travelling abroad for work. What do I need to do so I can still sign in?", "expected_answer": "If the country is not on the approved list, submit form IT-118 at least three working days before travelling (AUTH-3022)."}
+{"question": "Can IT give me edit rights to a read-only shared folder?", "expected_answer": "No, IT cannot grant them. Ask the folder owner for edit rights."}
+{"question": "What should I do about DISK-6033?", "expected_answer": "The drive reports hardware errors and may fail soon. Stop using the laptop, save open work to the shared drive and request a replacement."}
+{"question": "Can I charge my laptop with the 65-watt charger?", "expected_answer": "No. The 65-watt charger is only for tablets. Use the 100-watt charger."}
+{"question": "Should I turn my laptop off if malware is found?", "expected_answer": "No. Leave the laptop on, disconnect it from the network and call the security line at extension 9111."}
+{"question": "Which form do I need to use a USB drive?", "expected_answer": "Form SEC-020, signed by the security team. Otherwise, use the shared drive."}
+{"question": "How quickly does a high priority ticket get a first reply?", "expected_answer": "Within 1 hour."}
+{"question": "How long must my password be, and how often does it change?", "expected_answer": "At least 14 characters, changed every 180 days."}
+{"question": "Is the help desk open on Saturday?", "expected_answer": "No. It is open Monday to Friday, 7:00 to 19:00. Critical tickets still get a first reply within 15 minutes, day or night."}
+{"question": "My laptop was stolen. What do I do?", "expected_answer": "Call extension 9111 within 1 hour. IT locks and erases the device remotely, and a police report is needed for stolen laptops."}
+{"question": "What does error VPN-9999 mean?", "expected_answer": "This isn't covered in the documentation, so the app should say it can't find the answer."}
+{"question": "How many vacation days do I get?", "expected_answer": "This isn't covered in the documentation, so the app should say it can't find the answer."}
+{"question": "How do I install a printer at home?", "expected_answer": "This isn't covered in the documentation, so the app should say it can't find the answer."}
