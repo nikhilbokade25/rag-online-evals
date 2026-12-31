@@ -3,6 +3,5 @@
 __pycache__/
 .pytest_cache/
 .deepeval/
-data/docs/
 data/chroma/
 results/
