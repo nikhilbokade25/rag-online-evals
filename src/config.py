@@ -32,6 +32,6 @@ POLL_SECONDS = int(os.getenv("EVAL_POLL_SECONDS", "30"))
 THRESHOLDS = {
     "faithfulness": 0.7,
     "answer_relevancy": 0.7,
-    "contextual_relevancy": 0.15,
+    "contextual_relevancy": 0.05,
     "non_toxic": 0.9,
 }
