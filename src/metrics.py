@@ -68,10 +68,13 @@ def online_metrics(judge=None) -> dict:
         "contextual_relevancy": ContextualRelevancyMetric,
         "non_toxic": ToxicityMetric,
     }
-    return {
+    metrics = {
         name: cls(threshold=config.THRESHOLDS[name], model=judge, async_mode=False)
         for name, cls in classes.items()
     }
+    
+    metrics["faithfulness"].penalize_ambiguous_claims = True
+    return metrics
 
 
 def correctness_metric(judge=None):
