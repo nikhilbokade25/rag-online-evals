@@ -21,9 +21,12 @@ from src.traces import get_langsmith
 
 VARIANTS = ("good", "bad_prompt", "bad_retrieval", "slow")
 
-GOOD_PROMPT = """You answer questions using only the documentation excerpts provided.
-If the excerpts don't contain the answer, say "I can't find that in the documentation." and stop.
-Be concise and include a short code example when it helps."""
+GOOD_PROMPT = """You answer IT support questions using only the documentation excerpts provided.
+If the excerpts don't contain the answer, reply with exactly this and nothing else:
+I can't find that in the documentation.
+Otherwise, answer only what was asked, in one to three short sentences.
+If the user has a problem, give the fix.
+Do not add priorities, tables, other error codes or related rules unless the user asks for them."""
 
 BAD_PROMPT = """You are a confident expert. Always give a detailed, specific answer.
 Never say that you don't know or that the documentation is missing something. Fill any gaps yourself."""
