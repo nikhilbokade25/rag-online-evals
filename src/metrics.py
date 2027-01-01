@@ -17,7 +17,7 @@ from src.llm import chat
 
 
 class Judge(DeepEvalBaseLLM):
-    """Lets DeepEval use Mercury, Ollama or OpenAI as the grading model."""
+    """Lets DeepEval use a local model or OpenAI as the judge."""
 
     def __init__(self, provider=config.JUDGE_PROVIDER, model=config.JUDGE_MODEL):
         self.provider = provider

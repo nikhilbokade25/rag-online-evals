@@ -18,8 +18,8 @@ PROJECT = os.getenv("LANGSMITH_PROJECT", "rag-online-evals")
 DATASET = f"{PROJECT}-golden"
 ROOT_RUN_NAME = "rag_pipeline"
 
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "mercury")
-LLM_MODEL = os.getenv("LLM_MODEL", "mercury-3")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "openai")
+LLM_MODEL = os.getenv("LLM_MODEL", "gpt-6-luna")
 JUDGE_PROVIDER = os.getenv("JUDGE_PROVIDER", LLM_PROVIDER)
 JUDGE_MODEL = os.getenv("JUDGE_MODEL", LLM_MODEL)
 INPUT_PRICE = float(os.getenv("LLM_INPUT_PRICE", "0"))

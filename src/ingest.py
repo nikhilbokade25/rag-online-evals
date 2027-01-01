@@ -58,7 +58,7 @@ def open_db():
 def main():
     files = sorted(config.DOCS_DIR.glob("*.md"))
     if not files:
-        raise SystemExit("No documents found. Run: uv run python -m src.fetch_docs")
+        raise SystemExit("No documents found. Add a .md file to data/docs first.")
 
     db = open_db()
     if config.COLLECTION in [c.name for c in db.list_collections()]:
