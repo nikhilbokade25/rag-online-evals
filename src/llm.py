@@ -1,6 +1,8 @@
-"""Connects to a local model through Ollama, which accepts OpenAI-style requests."""
+"""One small wrapper for every model, because they all accept OpenAI-style requests."""
 
+import os
 import re
+from collections import Counter
 from functools import lru_cache
 
 from langsmith import traceable
@@ -10,18 +12,27 @@ from openai import OpenAI
 from src import config
 
 PROVIDERS = {
-    # name: base_url
-    "ollama": "http://localhost:11434/v1",
-    "magnitude": "http://127.0.0.1:10100/inference/v1",
+    # name: (base_url, environment variable that holds the key)
+    "magnitude": ("http://127.0.0.1:10100/inference/v1", None),
+    "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY"),
 }
+
+# Tokens used since the program started, per provider. Used to work out cost.
+USAGE = Counter()
 
 
 @lru_cache
 def get_client(provider: str) -> OpenAI:
     if provider not in PROVIDERS:
         raise SystemExit(f"Unknown provider '{provider}'. Choose from: {', '.join(PROVIDERS)}")
-    # Ollama ignores the key, but the OpenAI library requires one.
-    return OpenAI(base_url=PROVIDERS[provider], api_key="not-needed", timeout=600, max_retries=3)
+    base_url, key_name = PROVIDERS[provider]
+    # Local models ignore the key, but the OpenAI library requires one.
+    key = os.getenv(key_name) if key_name else "not-needed"
+    if not key:
+        raise SystemExit(f"{key_name} is missing. Add it to your .env file.")
+    # Local models can be slow. A cloud model that takes over a minute is stuck, so try again.
+    timeout = 60 if key_name else 600
+    return OpenAI(base_url=base_url, api_key=key, timeout=timeout, max_retries=3)
 
 
 def chat(provider: str, model: str, messages: list[dict], **kwargs):
@@ -32,7 +43,11 @@ def chat(provider: str, model: str, messages: list[dict], **kwargs):
     text = response.choices[0].message.content or ""
     text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
     usage = response.usage
-    return text, getattr(usage, "prompt_tokens", 0) or 0, getattr(usage, "completion_tokens", 0) or 0
+    tokens_in = getattr(usage, "prompt_tokens", 0) or 0
+    tokens_out = getattr(usage, "completion_tokens", 0) or 0
+    USAGE[provider, "in"] += tokens_in
+    USAGE[provider, "out"] += tokens_out
+    return text, tokens_in, tokens_out
 
 
 @traceable(
